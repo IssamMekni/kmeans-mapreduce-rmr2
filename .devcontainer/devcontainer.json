@@ -1,0 +1,16 @@
+{
+  "name": "R K-means with rmr2 and Hadoop",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "postCreateCommand": "Rscript R/verify_environment.R",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r"
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,9 @@
+data/raw/*.csv
+data/processed/*.csv
+results/*
+!results/.gitkeep
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+
