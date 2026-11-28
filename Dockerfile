@@ -2,6 +2,7 @@ FROM rocker/r-ver:4.3.3
 
 ARG HADOOP_VERSION=3.3.6
 ENV JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64 \
+    HADOOP_VERSION=${HADOOP_VERSION} \
     HADOOP_HOME=/opt/hadoop \
     HADOOP_CMD=/opt/hadoop/bin/hadoop \
     HADOOP_STREAMING=/opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-${HADOOP_VERSION}.jar \

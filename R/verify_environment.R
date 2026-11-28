@@ -42,6 +42,65 @@ run_smoke_test <- function() {
   }
 }
 
-run_smoke_test()
-message("Environment verified: R ", getRversion(), ", Hadoop ", paste(status, collapse = " "), ", rmr2 MapReduce job passed.")
+run_kmeans_smoke_test <- function() {
+  source("R/common.R")
+  source("R/kmeans_classic.R")
+  source("R/kmeans_mapreduce.R")
+  set.seed(101L)
+  centers <- rbind(rep(-2, length(feature_columns)), rep(2, length(feature_columns)))
+  x <- rbind(
+    matrix(rnorm(40L * length(feature_columns), mean = -2, sd = 0.1), ncol = length(feature_columns)),
+    matrix(rnorm(40L * length(feature_columns), mean = 2, sd = 0.1), ncol = length(feature_columns))
+  )
+  colnames(x) <- feature_columns
+  colnames(centers) <- feature_columns
+  data <- data.frame(record_id = seq_len(nrow(x)), x, check.names = FALSE)
+  input_path <- tempfile(fileext = ".csv")
+  output_dir <- tempfile("rmr2-kmeans-smoke-")
+  write.csv(data, input_path, row.names = FALSE)
+  on.exit(unlink(c(input_path, output_dir), recursive = TRUE), add = TRUE)
+  metrics <- run_mapreduce_kmeans(
+    input_path,
+    output_dir,
+    k = 2L,
+    initial = centers,
+    max_iterations = 10L
+  )
+  if (metrics$status != "success" || !is.finite(metrics$wcss) ||
+      metrics$rows != nrow(x) || metrics$clusters != 2L) {
+    stop("The MapReduce K-means smoke test returned invalid metrics.")
+  }
+  assignments <- read.csv(file.path(output_dir, "mapreduce_assignments.csv"))
+  if (nrow(assignments) != nrow(x) || anyNA(assignments$cluster) ||
+      any(!assignments$cluster %in% 1:2)) {
+    stop("The MapReduce K-means smoke test returned invalid assignments.")
+  }
+  mapreduce_centers <- as.matrix(read.csv(
+    file.path(output_dir, "mapreduce_centroids.csv"),
+    check.names = FALSE
+  )[, feature_columns, drop = FALSE])
+  if (any(!is.finite(mapreduce_centers)) || sum(tabulate(assignments$cluster, nbins = 2L)) != nrow(x)) {
+    stop("The MapReduce K-means smoke test returned non-finite centroids or invalid cluster sizes.")
+  }
+  classic <- run_classic_kmeans(
+    input_path,
+    output_dir,
+    k = 2L,
+    initial = centers,
+    max_iterations = 10L
+  )
+  classic_assignments <- read.csv(file.path(output_dir, "classical_assignments.csv"))$cluster
+  if (any(classic_assignments != assignments$cluster) ||
+      abs(classic$wcss - metrics$wcss) > 1e-8) {
+    stop("Classical and MapReduce K-means disagree on the deterministic smoke dataset.")
+  }
+}
 
+run_smoke_test()
+run_kmeans_smoke_test()
+message(
+  "Environment verified: R ", getRversion(),
+  ", Hadoop ", paste(status, collapse = " "),
+  ", rmr2 ", utils::packageVersion("rmr2"),
+  "; word-count and K-means MapReduce smoke tests passed."
+)
