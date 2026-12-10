@@ -1,8 +1,8 @@
 # Distributed K-Means for Household Electricity Consumption
 
-**Student(s):** [Name(s)]<br>
-**University / course:** [Institution and course]<br>
-**Academic year:** [Academic year]
+**Students:** Issam Mekni - Nidhal Saddouri<br>
+**University / course:** ISLAIB<br>
+**Academic year:** 2026/2027
 
 ## Contents
 
