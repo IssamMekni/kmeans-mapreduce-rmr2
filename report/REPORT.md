@@ -242,7 +242,7 @@ the curve, not accepted automatically.
 | Hadoop version | Hadoop 3.3.6 |
 | Hadoop Streaming JAR | /opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.3.6.jar |
 | Available physical CPU cores | 2 |
-| Reported physical memory | 8131860 kB |
+| Reported physical memory | 8131856 kB |
 | ggplot2 version | 4.0.4 |
 | rmr2 version | 3.3.1 |
 | Configured MapReduce backend | hadoop |
@@ -258,9 +258,9 @@ the curve, not accepted automatically.
 | https://archive.ics.uci.edu/static/public/235/individual+household+electric+power+consumption.zip | 2026-11-28 | individual-household-electric-power-consumption.zip | 20640916 | 41f51806846b6b567b8ae701a300a3de | household_power_consumption.txt | 132960755 |
 | seed | selected_k | tolerance | max_iterations | dataset_rows | elbow_dataset_rows | elbow_max_k | dataset_version_md5 | r_version | rmr2_version | ggplot2_version | backend | requested_sizes | repetitions | generated_utc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 42 | 2 | 1e-06 | 100 | 2049280 | 1000 | 3 | 41f51806846b6b567b8ae701a300a3de | 4.3.3 | 3.3.1 | 4.0.4 | hadoop | 1000 | 1 | 2026-11-28 18:38:38 UTC |
+| 42 | 2 | 1e-06 | 100 | 2049280 | 1000 | 3 | 41f51806846b6b567b8ae701a300a3de | 4.3.3 | 3.3.1 | 4.0.4 | hadoop | full | 1 | 2026-12-10 12:33:32 UTC |
 
-This recorded run evaluated K=1 through K=3 using 1000 observations for elbow analysis. The benchmark matrix requested: 1000.
+This recorded run evaluated K=1 through K=3 using 1000 observations for elbow analysis. The benchmark matrix requested: full.
 
 The normalized endpoint-line heuristic selected **K = 2**. Review the elbow curve before treating this as a substantive modeling choice.
 
@@ -274,22 +274,22 @@ The normalized endpoint-line heuristic selected **K = 2**. Review the elbow curv
 | 3 | classical | 1000 | 9 | 0.0029999999999859 | 3523.93976536145 | in-memory R | success |
 | 3 | mapreduce | 1000 | 9 | 194.258 | 3523.93976536145 | rmr2/hadoop | success |
 
-### Largest successful classical run: 1000 observations
+### Largest successful classical run: 2049280 observations
 Centroids are expressed in standardized feature units.
 | cluster | Global_active_power | Global_reactive_power | Voltage | Global_intensity | Sub_metering_1 | Sub_metering_2 | Sub_metering_3 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0.919762603398696 | 0.0200391887940941 | -0.462221439842219 | 0.904443960690611 | 0.212048880949144 | 0.240491297167489 | 1.09992296098981 |
-| 2 | -0.625487079032341 | -0.0576504806762083 | 0.271956064264214 | -0.616524528962449 | -0.176875964672406 | -0.151582953470685 | -0.687915311247247 |
+| 1 | 0.971776698302315 | 0.16478445372573 | -0.453566943053301 | 0.959803283160548 | 0.283771297239321 | 0.251525004448148 | 1.12387948241284 |
+| 2 | -0.604316450418982 | -0.102474113995253 | 0.282058589727687 | -0.596870571390902 | -0.176468177697661 | -0.156415252748155 | -0.698904244871246 |
 
 Cluster membership counts:
 | cluster | observations |
 | --- | --- |
-| 1 | 375 |
-| 2 | 625 |
+| 1 | 785749 |
+| 2 | 1263531 |
 
 Descriptive centroid reading (standardized feature coordinates):
-Cluster 1 (375 observations) has its highest standardized centroid on `Sub_metering_3` (1.1) and lowest on `Voltage` (-0.462).
-Cluster 2 (625 observations) has its highest standardized centroid on `Voltage` (0.272) and lowest on `Sub_metering_3` (-0.688).
+Cluster 1 (785749 observations) has its highest standardized centroid on `Sub_metering_3` (1.12) and lowest on `Voltage` (-0.454).
+Cluster 2 (1263531 observations) has its highest standardized centroid on `Voltage` (0.282) and lowest on `Sub_metering_3` (-0.699).
 
 <!-- GENERATED RESULTS END -->
 
@@ -321,12 +321,12 @@ fabricated values or hidden smaller samples.
 
 <!-- GENERATED PERFORMANCE START -->
 
-The measured benchmark rows cover dataset size(s): 1000. This is the executed matrix, not an assertion that all default sizes completed.
+The measured benchmark rows cover dataset size(s): 2049280. This is the executed matrix, not an assertion that all default sizes completed.
 
 | dataset | method | rows | clusters | iterations | elapsed_seconds | elapsed_sd_seconds | wcss | centroid_rmse | wcss_difference | backend | status | converged | error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1000 | classical | 1000 | 2 | 16 | 0.0470000000000006 | 0 | 4177.49517943019 | 0 | 0 | in-memory R | success | TRUE | not available |
-| 1000 | mapreduce | 1000 | 2 | 16 | 354.936 | 0 | 4177.49517943019 | 0 | 0 | rmr2/hadoop | success | TRUE | not available |
+| 2049280 | classical | 2049280 | 2 | 9 | 3.055 | 0 | 9877808.13849193 | 1.4130832128154e-15 | 0 | in-memory R | success | TRUE | not available |
+| 2049280 | mapreduce | 2049280 | 2 | 9 | 485.978 | 0 | 9877808.13849193 | 1.4130832128154e-15 | 0 | rmr2/hadoop | success | TRUE | not available |
 
 A backend value of `rmr2/hadoop` identifies Hadoop Streaming; this project container uses Hadoop local mode unless separately configured for a cluster.
 
